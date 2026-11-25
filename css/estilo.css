@@ -196,6 +196,7 @@ body {
         box-sizing: border-box;
         height: 61px;
         border-bottom: 1px solid var(--linea-clara);
+        background: var(--bg);
     }
 
     #lateral-controles {

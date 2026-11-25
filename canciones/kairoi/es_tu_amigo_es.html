@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title data-md="titulo"></title>
+        <script id="nsb-metadata" type="application/json">
+{
+    "metadata_version": 2,
+    "titulo": "Es, tu amigo es",
+    "numeracion": {
+        "antiguo": null,
+        "nuevo": null,
+        "rcce": null
+    },
+    "musica": {
+        "tono": "La",
+        "cejilla": ""
+    },
+    "origen": [
+        {
+            "autor": "Kairoi",
+            "album": "Amigos",
+            "num": 1,
+            "año": 1986
+        }
+    ],
+    "analisis": {
+        "temas": [],
+        "citas_biblicas": {
+            "explicitas": [],
+            "relacionadas": []
+        },
+        "tiempo_liturgico": [],
+        "celebraciones": [],
+        "momento_misa": []
+    },
+    "revision": {
+        "excel": true,
+        "ia": false,
+        "revisado": false
+    },
+    "enlaces": {
+        "youtube": [
+            {
+                "tipo": "YouTube",
+                "url": "https://www.maristes.cat/sites/default/files/content/nodes/recurs/file/8775/1estuamigoes.mp3"
+            }
+        ]
+    }
+}
+</script>
+        <link href="../../css/colores.css" rel="stylesheet" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+        <link href="../../css/estilo-texto.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div class="cancion-header">
+            <div class="numeros">
+                <span class="antiguo" data-md="numeracion.antiguo"></span>
+                <span class="nuevo" data-md="numeracion.nuevo"></span>
+            </div>
+            <h1 class="titulo" data-md="titulo"></h1>
+            <div class="tono">
+                <span data-md="musica.tono"> </span>
+                <span data-md="musica.cejilla"></span>
+            </div>
+        </div>
+        <div id="main-controls">
+            <button id="back-button" onclick="window.location.href='../../index.html'">← Volver</button>
+            <div id="controls-container">
+                <button onclick="bajarTono()">−</button>
+                <button onclick="subirTono()">+</button>
+                <button onclick="resetTono()">Reset</button>
+                <button onclick="toggleCifrado()">Do → C</button>
+            </div>
+        </div>
+        <pre>
+La  Re       La        Mi7                 La
+Es, tu amigo es una persona que te quiere así,
+         Re   Si7         Fa#m
+tal como eres tú, así te acepta él,
+           Si7                        Mi7
+y cuando habla siempre lo hace con sinceridad.
+          La Re        La
+Pues sabe él que sabes tú
+          Mi7                    La
+el gusto amargo de lo que es verdad,
+          Re                La
+pero al decírselo abre su corazón
+              Mi7
+porque es tu amigo y eso basta.
+<span class="estribillo">
+La  Re       La
+Es, tu amigo es
+                          Mi7
+aquel que está a tu lado, es
+      Re                       Fa#m
+la sonrisa que contagia con su música
+        La         Mi7  La
+y al cantarla somo tú y yo.
+La  Re      La
+Es, un coro es,
+                             Mi7
+cuanto más grande sea, mejor es.
+        Re          Fa#m
+Oh, oh, oh, oh, oh, oh,
+        La          Mi7  La
+y al cantarla somos tú y yo.
+</span>
+Es, tu amigo es lo más precioso de la compañía.
+Y que te ayudará si necesitas de él,
+y muchas veces te parecerá imposible
+pero es él, tu amigo es.
+Lo que te falta a ti para vivir.
+Te empuja a caminar, te deja a ti ganar
+porque es tu amigo y eso basta.
+
+Es, tu amigo es uno que te ama y no te pide más,
+y tus locuras él aguanta cada día,
+tanto que a veces de su vida te apartaría.
+Pero es él, como tu piel.
+En este mundo nada hay mejor.
+No se lo pintes bien, y díselo tal cual,
+porque es tu amigo y eso basta.
+</pre>
+        <div class="youtube" data-md-list="enlaces.youtube">
+            <a aria-label="Escuchar esta canción" class="youtube-button" data-md="tipo" data-md-href="url" target="_blank" title="Escuchar esta canción">
+            </a>
+        </div>
+        <table class="cancion-info">
+            <tbody data-md-list="origen">
+                <tr>
+                    <th>Autor</th>
+                    <td data-md="autor"></td>
+                </tr>
+                <tr>
+                    <th>Álbum</th>
+                    <td data-md="album"></td>
+                </tr>
+                <tr>
+                    <th>Nº</th>
+                    <td data-md="num"></td>
+                </tr>
+                <tr>
+                    <th>Año</th>
+                    <td data-md="año"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+    <script src="../../js/acordes.js"></script>
+    <script src="../../js/transponer.js"></script>
+    <script src="../../js/cambiar_tema.js"></script>
+    <script src="../../js/metadata.js"></script>
+</html>
