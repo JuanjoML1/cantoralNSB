@@ -3,33 +3,14 @@
 
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Hoja de cantos</title>
         <link rel="stylesheet" href="css/colores.css">
         <link rel="stylesheet" href="css/estilo.css">
         <link rel="stylesheet" href="css/estilo-texto.css">
-        <style>
-            .song-row {
-                display: flex;
-                gap: 10px;
-                margin-bottom: 10px;
-            }
-
-            input {
-                flex: 1;
-                padding: 6px;
-            }
-
-            button {
-                padding: 6px 12px;
-            }
-
-            .controls {
-                margin: 20px 0;
-            }
-        </style>
     </head>
 
-    <body>
+    <body class="pagina-hoja">
         <header id="barra-superior">
             <div id="lateral-controles">
                 <button id="btn-theme">🌙</button>
@@ -48,10 +29,10 @@
             <label>
                 <input type="radio" name="mode" value="full" checked>Letra + acordes
             </label>
-            <label style="margin-left:20px">
+            <label>
                 <input type="radio" name="mode" value="lyrics">Sólo letra
             </label>
-            <label style="margin-left:20px">
+            <label>
                 Formato:
                 <select id="format">
                     <option value="doc">Word (.doc)</option>
@@ -64,6 +45,7 @@
         <datalist id="songlist"></datalist>
 
         <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+        <script src="js/acordes.js"></script>
         <script src="js/crear_hoja.js"></script>
         <script src="js/barra_lateral.js"></script>
         <script src="js/cambiar_tema.js"></script>

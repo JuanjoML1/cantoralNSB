@@ -5,11 +5,47 @@
 // =====================================================
 
 /* =====================================================
+   0. PREFERENCIAS PROPIAS DE CADA SITIO
+   =====================================================
+   Los dos cancioneros se publican en el mismo dominio
+   (juanjoml1.github.io/acordes y juanjoml1.github.io/cantoralNSB) y por
+   tanto comparten localStorage. Para que el tema o los acordes de uno no
+   cambien el otro, cada clave lleva la carpeta raíz del sitio, que se
+   deduce de la dirección de la página (sirve igual en index, en
+   crear_hoja.html o dentro de canciones/...). */
+
+const RAIZ_SITIO = location.pathname
+    .replace(/\/canciones\/.*$/, "/")
+    .replace(/[^/]*$/, "");
+
+function clavePreferencia(nombre) {
+    return nombre + "@" + RAIZ_SITIO;
+}
+
+function leerPreferencia(nombre) {
+    try {
+        const propia = localStorage.getItem(clavePreferencia(nombre));
+        // Compatibilidad: si aún no hay valor propio, se usa el antiguo compartido
+        return propia !== null ? propia : localStorage.getItem(nombre);
+    } catch (e) {
+        return null;
+    }
+}
+
+function guardarPreferencia(nombre, valor) {
+    try {
+        localStorage.setItem(clavePreferencia(nombre), valor);
+    } catch (e) {
+        /* Sin localStorage, no persiste */
+    }
+}
+
+/* =====================================================
    1. CAMBIAR TEMA CLARO / OSCURO
    ===================================================== */
 document.addEventListener("DOMContentLoaded", () => {
     // El tema se aplica siempre (index y canciones), aunque la página no tenga botón #btn-theme.
-    const savedTheme = localStorage.getItem("theme");
+    const savedTheme = leerPreferencia("theme");
     const prefersDark = window.matchMedia(
         "(prefers-color-scheme: dark)"
     ).matches;
@@ -41,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const current = document.body.classList.contains("dark")
             ? "dark"
             : "light";
-        localStorage.setItem("theme", current);
+        guardarPreferencia("theme", current);
         updateIcon();
     });
 });
@@ -61,25 +97,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* Obtener preferencia */
     function getMostrarAcordes() {
-        try {
-            return localStorage.getItem(KEY) === "1";
-        } catch (e) {
-            return false;
-        }
+        return leerPreferencia(KEY) === "1";
     }
 
     /* Actualizar botón */
     function updateAcordesBtn() {
         if (!btnAcordes) return;
         const mostrar = getMostrarAcordes();
-        btnAcordes.textContent = "🎸";
-        btnAcordes.style.opacity = mostrar ? "1" : "0.4";
-        btnAcordes.style.filter = mostrar
-            ? "none"
-            : "grayscale(100%)";
+        // El icono muestra el modo actual: 🎤 cantar (solo letra), 🎸 tocar (con acordes)
+        btnAcordes.textContent = mostrar ? "🎸" : "🎤";
         btnAcordes.title = mostrar
-            ? "Ocultar acordes (modo gente)"
-            : "Mostrar acordes (modo músico)";
+            ? "Modo tocar: con acordes (pulsa para cantar, solo letra)"
+            : "Modo cantar: solo letra (pulsa para tocar, con acordes)";
+        btnAcordes.setAttribute("aria-label", btnAcordes.title);
         btnAcordes.setAttribute(
             "aria-pressed",
             mostrar ? "true" : "false"
@@ -112,14 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateAcordesBtn();
         btnAcordes.addEventListener("click", () => {
             const nuevo = !getMostrarAcordes();
-            try {
-                localStorage.setItem(
-                    KEY,
-                    nuevo ? "1" : "0"
-                );
-            } catch (e) {
-                /* Sin localStorage, no persiste */
-            }
+            guardarPreferencia(KEY, nuevo ? "1" : "0");
             updateAcordesBtn();
         });
     }
@@ -127,6 +150,9 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =================================================
        4. APLICAR PREFERENCIA EN CANCIONES
        ================================================= */
+
+    // Clase en <body> para que el CSS sepa si se ven los acordes
+    document.body.classList.toggle("con-acordes", getMostrarAcordes());
 
     if (
         document.querySelector("pre") &&
@@ -162,5 +188,36 @@ document.addEventListener("DOMContentLoaded", () => {
             envuelta._conAcordesEnvuelto = true;
             window[nombre] = envuelta;
         }
+    });
+});
+
+/* =====================================================
+   6. INSTRUMENTO: GUITARRA / UKELELE (botón G/U del índice)
+   =====================================================
+   Guarda la preferencia "instrumento" (guitarra / ukelele).
+   transponer.js la lee al abrir cada canción y, en ukelele,
+   la transporta −5 semitonos. */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("btn-instrumento");
+    if (!btn) return;
+
+    const esUkelele = () => leerPreferencia("instrumento") === "ukelele";
+
+    function actualizar() {
+        const uke = esUkelele();
+        // La letra muestra el instrumento actual: G guitarra, U ukelele/guitarlele
+        btn.textContent = uke ? "U" : "G";
+        btn.title = uke
+            ? "Ukelele/guitarlele: canciones a −5 (pulsa para guitarra)"
+            : "Guitarra: tono original (pulsa para ukelele/guitarlele)";
+        btn.setAttribute("aria-label", btn.title);
+        btn.setAttribute("aria-pressed", uke ? "true" : "false");
+    }
+
+    actualizar();
+    btn.addEventListener("click", () => {
+        guardarPreferencia("instrumento", esUkelele() ? "guitarra" : "ukelele");
+        actualizar();
     });
 });

@@ -43,24 +43,23 @@ function findSong(title) {
     return SONG_DB.find(s => s.title === title);
 }
 
-// Quitar acordes
+// Quitar acordes: se eliminan las líneas que solo tienen acordes, con el
+// mismo detector que usan las canciones (isChordLine, en acordes.js).
+// Las líneas de letra se dejan intactas (antes se borraban palabras como
+// "La", "Si" o "A" y quedaban restos como "#" en las líneas de acordes).
 function removeChords(text) {
-    const chordRegex = /\b(Do#|Re#|Fa#|Sol#|La#|Reb|Mib|Solb|Lab|Sib|Do|Re|Mi|Fa|Sol|La|Si|C#|D#|F#|G#|A#|Db|Eb|Gb|Ab|Bb|C|D|E|F|G|A|B)(m|maj7|7|sus4|sus2|dim|aug)?\b/g;
-
     return text
         .split("\n")
-        .map(line => {
-            const sinAcordes = line.replace(chordRegex, "").trim();
-
-            // Si la línea tenía texto pero ahora está vacía → eliminarla
-            if (line.trim() !== "" && sinAcordes === "") {
-                return null;
-            }
-
-            return sinAcordes;
-        })
-        .filter(line => line !== null)
+        .filter(line => line.trim() === "" || !isChordLine(line))
         .join("\n");
+}
+
+// Escapar texto para meterlo en el HTML del .doc
+function escapeHtml(texto) {
+    return texto
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 }
 
 // Generar archivo TXT o DOC
@@ -85,9 +84,12 @@ async function generateFile() {
             const sdoc = parser.parseFromString(html, "text/html");
             const h1 = sdoc.querySelector("h1.titulo");
             const pre = sdoc.querySelector("pre");
-            if (!h1 || !pre) continue;
+            if (!pre) continue;
+            // El <h1> de la canción se rellena con JavaScript y en el HTML descargado
+            // está vacío: se usa el título del índice
+            const tituloCancion = song.title;
 
-            content += h1.textContent + "\n";
+            content += tituloCancion + "\n";
             let text = pre.textContent;
             if (mode === "lyrics") text = removeChords(text);
             content += text + "\n\n";
@@ -111,12 +113,15 @@ async function generateFile() {
             const sdoc = parser.parseFromString(htmlText, "text/html");
             const h1 = sdoc.querySelector("h1.titulo");
             const pre = sdoc.querySelector("pre");
-            if (!h1 || !pre) continue;
+            if (!pre) continue;
+            // El <h1> de la canción se rellena con JavaScript y en el HTML descargado
+            // está vacío: se usa el título del índice
+            const tituloCancion = song.title;
 
-            html += `<h1>${h1.textContent}</h1>`;
+            html += `<h1>${escapeHtml(tituloCancion)}</h1>`;
             let text = pre.textContent;
             if (mode === "lyrics") text = removeChords(text);
-            html += `<pre>${text}</pre>`;
+            html += `<pre>${escapeHtml(text)}</pre>`;
         }
         html += "</body></html>";
         const blob = new Blob([html], { type: "application/msword" });
