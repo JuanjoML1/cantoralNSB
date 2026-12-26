@@ -104,6 +104,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateAcordesBtn() {
         if (!btnAcordes) return;
         const mostrar = getMostrarAcordes();
+        // En modo cantar no hay acordes: sobra elegir instrumento (G/U)
+        const btnInstrumento = document.getElementById("btn-instrumento");
+        if (btnInstrumento) btnInstrumento.style.display = mostrar ? "" : "none";
+        if (!mostrar) document.getElementById("instrumento-lateral")?.classList.remove("abierto");
         // El icono muestra el modo actual: 🎤 cantar (solo letra), 🎸 tocar (con acordes)
         btnAcordes.textContent = mostrar ? "🎸" : "🎤";
         btnAcordes.title = mostrar

@@ -263,7 +263,9 @@ function actualizarAvisoInstrumento() {
 // así que los acordes se transportan antes de ocultarlos en modo gente).
 document.addEventListener("DOMContentLoaded", () => {
     const preferido = typeof leerPreferencia === "function" ? leerPreferencia("instrumento") : null;
-    instrumento = preferido === "ukelele" ? "ukelele" : "guitarra";
+    // En modo cantar (🎤, sin acordes) el instrumento no cuenta: tono original
+    const cantar = typeof leerPreferencia === "function" && leerPreferencia("mostrarAcordes") !== "1";
+    instrumento = preferido === "ukelele" && !cantar ? "ukelele" : "guitarra";
     currentSemitones = tonoDesdeUrl();
     if (instrumento !== "guitarra" || currentSemitones !== 0) {
         pintar();
